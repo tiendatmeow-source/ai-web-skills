@@ -1,0 +1,76 @@
+# AI Web Skills — bộ skill để AI làm web có kết quả tốt nhất
+
+> A collection of agent skills that make AI-built web pages look
+> human-designed, not AI-generated. Built on Anthropic's
+> `frontend-design` skill, upgraded to Fable-grade, combined with
+> humanizer and Playwright visual checking.
+
+**Tiếng Việt:** Repo này gom các skill giúp AI (Claude, Cursor,
+Copilot…) làm web đẹp, tự kiểm tra bằng ảnh chụp, và viết copy như
+người thật. Mở `AGENTS.md` để AI đọc hướng dẫn, hoặc copy thư mục
+`skills/<tên>/` vào thư mục skills của công cụ bạn dùng.
+
+## Skills included / Các skill đi kèm
+
+| Skill | What it does |
+|-------|--------------|
+| `frontend-design-pro` | Fable-grade upgrade of Anthropic's frontend-design: 16-field build brief, anti-default ban list, honest motion, liquid glass, mobile recomposition |
+| `playwright-visual-check` | Screenshot at 1440 + 390, view, fix, re-screenshot — the AI vision loop |
+| `humanizer` | Remove AI writing patterns (adapted from [blader/humanizer](https://github.com/blader/humanizer), MIT) |
+| `human-copywriting` | Plain, human web copy: buttons, errors, empty states |
+| `motion-and-interaction` | Springs, waves, pointer light, entrance choreography |
+| `accessibility-first` | Keyboard, focus, contrast, reduced motion, forced-colors |
+| `mobile-first-design` | Recompose per breakpoint, snap carousels, safe areas |
+| `content-honesty` | No invented numbers, no placeholders, no fake testimonials |
+| `design-review` | Evidence-based review: screenshots + checker + fix list |
+
+## Docs / Tài liệu
+
+| File | Purpose |
+|------|---------|
+| `AGENTS.md` | Instructions AI agents read first (Claude Code, Cursor…) |
+| `docs/AI-WORKFLOW.md` | Step-by-step: brief → copy → build → check → screenshot → ship |
+| `docs/PLAYWRIGHT-GUIDE.md` | Full Playwright guide for AI: install, screenshots, MCP, CI |
+| `docs/CHECKLIST.md` | Master ship-ready checklist |
+| `docs/PROMPT-TEMPLATES.md` | Copy-paste prompts (EN + VI) |
+| `docs/DESIGN-SYSTEM.md` | Tokens: palette, type, radius, glass, easing |
+| `docs/TROUBLESHOOTING.md` | Playwright, glass, mobile, checker fixes |
+
+## Quick start / Bắt đầu nhanh
+
+```bash
+# 1. Use a skill (Claude Code)
+cp -r skills/frontend-design-pro ~/.claude/skills/
+
+# 2. Static check any page
+python3 tools/check.py examples/trang-gioi-thieu.html
+
+# 3. Visual check with Playwright (Node)
+npm i -D @playwright/test && npx playwright install chromium
+python3 -m http.server 8000 &
+node examples/playwright-check.mjs http://localhost:8000/examples/trang-gioi-thieu.html
+# → view screenshots/desktop-1440.png and screenshots/mobile-390.png
+```
+
+## Example / Ví dụ
+
+`examples/trang-gioi-thieu.html` — a complete single-file page built
+with these skills: liquid glass, canvas waves, live clock, working
+chat demo, dark mode, mobile snap carousels. Open it in a browser.
+Ask the chat about "skill" to see how it was built.
+
+## Why this exists / Vì sao có repo này
+
+Claude Fable 5.2 (Nov 2026) proved that AI design quality comes from
+**taste + vision + process**: a written brief, screenshots the model
+actually looks at, and honest content. Without direction, models fall
+back on the same cream + serif + slanted-word look and invent
+statistics. These skills encode the process so any agent — not just
+Fable 5.2 — produces distinctive, checked, human-sounding pages.
+
+## License
+
+MIT. The `humanizer` skill is adapted from
+[blader/humanizer](https://github.com/blader/humanizer) (MIT).
+`frontend-design-pro` is an upgrade of Anthropic's `frontend-design`
+skill; see its header for terms.

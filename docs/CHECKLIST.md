@@ -1,0 +1,55 @@
+# Master Checklist — ship-ready web page
+
+Copy this list into your task and tick each item with evidence.
+"Done" means checked, not assumed.
+
+## Brief & concept
+
+- [ ] Subject, audience, job named in one sentence each
+- [ ] Concept named (archetype/tradition + twist)
+- [ ] Build brief written (16 fields) and reviewed against ban list
+- [ ] Palette: 4–6 named hex, each with a job
+- [ ] Radius system: one panel radius, pills justified
+- [ ] Hero is the subject's most characteristic thing
+- [ ] One bold thing identified; everything else quiet
+
+## Copy & content
+
+- [ ] Copy drafted before coding, humanized (no AI tells)
+- [ ] Buttons say what happens; errors explain + fix
+- [ ] Every number sourced; no invented testimonials/logos
+- [ ] No PLACEHOLDER / lorem / TODO in visible copy
+- [ ] Demo behaviour labelled as demo in the UI
+
+## Design & motion
+
+- [ ] Type: families, roles, scale, line length (< 80 chars)
+- [ ] Motion mechanisms named, easing tokens + ms in brief
+- [ ] Entrance is one shot list (first 3 seconds), nothing else
+- [ ] Canvas: DPR ≤ 2, pauses when hidden/off-screen
+- [ ] Reduced motion designed (static, readable)
+
+## Accessibility
+
+- [ ] Skip link, landmarks, labelled inputs, `lang` set
+- [ ] `:focus-visible` styled; `Esc` closes menus
+- [ ] Contrast ≥ 4.5:1 light AND dark, worst-case background
+- [ ] `aria-live` on async regions; touch targets ≥ 44px
+- [ ] `forced-colors` and print styles present
+
+## Mobile
+
+- [ ] Recomposition stated per breakpoint (1024/860/560/380)
+- [ ] Fluid type (`clamp`), 16px inputs, safe areas
+- [ ] Snap carousels with indicators where sequences exist
+- [ ] No horizontal overflow at 320px
+
+## Verification (evidence required)
+
+- [ ] `python3 tools/check.py page.html` — 0 FAIL, WARNs justified
+- [ ] Playwright screenshots at 1440×900 and 390×844 **viewed**
+- [ ] Console errors: zero. Failed requests: zero.
+- [ ] Known failure list checked (gutters, truncation, covering
+      tags, tiny figures, orphaned footer, blank sections)
+- [ ] Keyboard-only walkthrough completed
+- [ ] Fix list recorded with before/after evidence

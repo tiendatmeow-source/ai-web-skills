@@ -1,0 +1,70 @@
+# Design System — tokens and recipes
+
+The token system used by the example page (`examples/trang-gioi-thieu.html`).
+Copy it as a starting point, then replace values from your own brief.
+Never ship these values by default — they are one brief's choices.
+
+## Palette (named hex, each with a job)
+
+| Token | Light | Dark | Job |
+|-------|-------|------|-----|
+| `--bg` | `#E9EBE3` sage paper | `#0D1329` ink navy | Page background |
+| `--ink` | `#141E38` deep navy | `#EEF1FF` | Primary text |
+| `--ink-soft` | `#3A4A6B` | `#C3CBE8` | Secondary text |
+| `--cobalt` | `#2B44D6` | `#2B44D6` | Primary action, links |
+| `--cobalt-2` | `#5B7CFF` | `#5B7CFF` | Gradient end, focus |
+| `--ochre` | `#C98A1B` | `#C98A1B` | Highlight, send button |
+| `--moss` | `#2E6B5E` | `#2E6B5E` | Success, secondary accent |
+
+Aurora blobs (behind glass): cobalt `#8FA8FF`, moss `#9ED8C5`,
+ochre `#F2C14E`, lavender `#D8C8FF` (light) — darkened in dark mode.
+
+## Type
+
+| Role | Stack | Notes |
+|------|-------|-------|
+| Display | Georgia, "Times New Roman", serif | Vietnamese-safe, literary |
+| Body | system-ui, "Segoe UI", Roboto, Arial | Neutral, Vietnamese-safe |
+| Mono | ui-monospace, Menlo, Consolas | Code/data only, never labels |
+
+Scale: display `clamp(2.5rem, 6vw, 4.7rem)`, H2
+`clamp(1.9rem, 3.8vw, 2.8rem)`, body 1.0625rem/1.65, line length
+< 80 chars (body max-width 58–66ch).
+
+## Radius system
+
+- Panels: `22px` (`--radius`), small panels `16px` (`--radius-sm`)
+- Pills: `999px` — chips, badges, buttons, inputs only
+- Circles: `50%` — avatars, dots, icon buttons
+- Functional small radii (cursor, progress bar, message tails) are
+  stated in the brief, not improvised per element.
+
+## Glass tokens
+
+```css
+--glass: rgba(255,255,255,.55);          /* fill */
+--glass-strong: rgba(255,255,255,.80);   /* fallback + popovers */
+--glass-soft: rgba(255,255,255,.38);     /* chips, hovers */
+--glass-border: rgba(255,255,255,.75);   /* light edge */
+--glass-shadow: 0 24px 60px rgba(27,42,74,.16),
+                inset 0 1px 0 rgba(255,255,255,.95);
+```
+
+Dark mode: same tokens, darkened (`rgba(22,30,62,.52)` fill,
+`rgba(255,255,255,.18)` border). Always ship the
+`@supports not (backdrop-filter)` fallback to `--glass-strong`.
+
+## Easing & motion tokens
+
+```css
+--ease-out-expo: cubic-bezier(.16,1,.3,1);
+--ease-spring:   cubic-bezier(.34,1.56,.64,1);
+```
+
+Responses 150–250ms, entrances 300–700ms. Spring tilt lerp 0.12.
+
+## Spacing
+
+Section padding `clamp(2.6rem, 6vw, 4.2rem)`, container max-width
+1180px, side padding `clamp(1rem, 4vw, 2.5rem)`. Generous spacing is
+the design — dense newspaper columns are a banned default.
