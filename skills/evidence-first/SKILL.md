@@ -97,6 +97,12 @@ Not verified: [what you could not check, and why]
 
 If any line is empty, the task is not done.
 
+For every completed web page, this evidence summary must also be
+saved as a Markdown deliverable using `docs/REPORT-TEMPLATE.md`,
+verified with `tools/verify-report.py`, and presented to the user.
+Follow `skills/mandatory-report/SKILL.md`. A response-only summary
+is not a substitute for the report file.
+
 ## Vietnamese summary
 
 - Không đoán ý người dùng, không đoán code chạy đúng, không đoán

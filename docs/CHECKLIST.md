@@ -44,6 +44,16 @@ Copy this list into your task and tick each item with evidence.
 - [ ] Snap carousels with indicators where sequences exist
 - [ ] No horizontal overflow at 320px
 
+## Mandatory report (no report = not done)
+
+- [ ] Report file `BAO-CAO-<ten>-<date>.md` created, all 8 headings filled
+- [ ] Declared author/agent and generated page SHA-256 included
+- [ ] Checker summary pasted from a real run (0 FAIL, 0 WARN, PASS count matches)
+- [ ] Every warning/error listed in "Fixed" with its fix
+- [ ] "Not verified" honest and specific
+- [ ] Report verified: `verify-report.py` or verifier web = ĐẠT
+- [ ] Report file presented to the user with exact filename
+
 ## Verification (evidence required)
 
 - [ ] `python3 tools/check.py page.html` (strict) — 0 FAIL, 0 WARN, every warning fixed and re-run clean

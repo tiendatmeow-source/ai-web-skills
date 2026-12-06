@@ -96,6 +96,21 @@ Report with the evidence format (`skills/evidence-first/SKILL.md`):
 - Re-verified: same reproduction, now passing
 - Not verified: what you could not check, and why
 
+## Step 9 — Mandatory report (last step, always)
+
+Follow `skills/mandatory-report/SKILL.md`:
+
+1. Scaffold: `python3 tools/generate-report.py <page> --name <slug>`
+2. Fill all 8 sections from `docs/REPORT-TEMPLATE.md` with real
+   tool output (checker, screenshots, fix list).
+3. Verify: `python3 tools/verify-report.py <page> <report.md>`
+   must print **ĐẠT** (exit 0). Or use the verifier web
+   `examples/report-verifier.html`.
+4. Present the report file to the user with its exact filename.
+
+No report = task not done. A report that fails verification means
+fix the page or the report, re-verify, re-send.
+
 ## Skill routing cheat-sheet
 
 | Situation | Skill to load |
@@ -108,6 +123,7 @@ Report with the evidence format (`skills/evidence-first/SKILL.md`):
 | Stats, testimonials, pricing | `content-honesty` |
 | Keyboard/contrast/screen reader | `accessibility-first` |
 | Every task (no guessing, zero warnings) | `evidence-first` — load with the task skill |
+| Finished a web page (report required) | `mandatory-report` — always the last step |
 
 Load the smallest set that covers the task. Loading every skill for
 every task wastes context and produces muddled output.

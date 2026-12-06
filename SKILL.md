@@ -29,3 +29,12 @@ Skills in this repo:
 - `design-review` — evidence-based review before shipping.
 - `evidence-first` — no guessing, no subjective claims; fix every
   warning/error until tools report zero. Load with every task.
+- `mandatory-report` — every finished web gets an MD report sent to
+  the user; report must pass CLI/web verification before delivery.
+
+After the visual and static checks, finish with the mandatory report:
+run `tools/generate-report.py`, fill all 8 sections with real
+outputs, run `tools/verify-report.py` until it says ĐẠT, then present
+the report file. The verifier checks declared author and page SHA-256,
+but those do not cryptographically prove identity; be explicit about
+that limitation and never imply it does.

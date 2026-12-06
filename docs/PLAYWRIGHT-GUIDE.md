@@ -194,8 +194,20 @@ user actually performs.
 
 ## 9. CI integration
 
-`.github/workflows/playwright.yml` in this repo runs the check script
-on every push: installs Chromium, serves the example, screenshots at
-both sizes, uploads screenshots as artifacts, and fails on console
-errors or overflow. Copy it into your project and point it at your
-page URL.
+`.github/workflows/playwright.yml` in this repo runs the example page
+and report verifier on every push: installs Chromium, serves both
+pages, screenshots at both sizes, checks the verifier demo pass and
+hash-tamper failure, uploads screenshots as artifacts, and fails on
+browser errors or overflow. Copy it into your project and point it at
+your page URL.
+
+The verifier's focused browser test is:
+
+```bash
+node examples/report-verifier-check.mjs http://localhost:8000/examples/report-verifier.html
+```
+
+It captures desktop 1440×900 and mobile 390×844, checks overflow and
+browser errors, then confirms a synthetic valid report returns ĐẠT and
+a modified page hash returns CHƯA ĐẠT. The Node DOM-stub test is a fast
+smoke test, not a replacement for a real-browser Playwright run.

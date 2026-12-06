@@ -22,16 +22,20 @@ jobs:
           npm i -D @playwright/test
           npx playwright install --with-deps chromium
 
-      - name: Static check
+      - name: Static check and report-verifier tests
         run: |
           python3 tools/check.py examples/trang-gioi-thieu.html
+          python3 tools/check.py examples/report-verifier.html
           python3 tools/validate-skills.py
+          python3 tools/test-report-verifier.py
+          node tools/test-report-verifier-web.mjs
 
       - name: Serve and screenshot
         run: |
           python3 -m http.server 8000 &
           sleep 2
           node examples/playwright-check.mjs http://localhost:8000/examples/trang-gioi-thieu.html
+          node examples/report-verifier-check.mjs http://localhost:8000/examples/report-verifier.html
 
       - name: Upload screenshots
         if: always()

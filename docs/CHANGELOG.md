@@ -1,5 +1,32 @@
 # Changelog
 
+## 1.2.0 — 2026-12-06
+
+Mandatory report + report verifier: every finished web now ships
+with a Markdown report file sent to the user. CLI verifies the report
+against a fresh repository checker run; browser verifier provides an
+offline-first static mirror for quick review.
+
+- New skill `mandatory-report`: report naming, 8 required sections,
+  real-output rule, verification step. No report = task not done.
+- `docs/REPORT-TEMPLATE.md` + `docs/REPORT-GUIDE.md`.
+- `tools/generate-report.py`: scaffold a report with real checker
+  output already pasted in.
+- `tools/verify-report.py`: CLI verifier (8 headings, exact FAIL/WARN/PASS
+  counts vs fresh checker run, author declaration, page SHA-256,
+  viewport references, subjective phrases, placeholders).
+- `tools/test-report-verifier.py` + `tools/test-report-verifier-web.mjs`:
+  CLI and browser smoke tests for pass, tampered hash/count, missing
+  heading, report generation, and the browser-side verdict.
+- `examples/report-verifier.html`: offline-first liquid-glass verifier —
+  paste/upload HTML + report MD, get ĐẠT/CHƯA ĐẠT with reasons,
+  export audit MD. Browser identity and screenshot limitations stated.
+- `examples/report-verifier-check.mjs`: Playwright test at desktop/mobile,
+  checks demo pass + tampered-hash failure; wired into CI.
+- CI now checks both pages, validates all skills, and runs report tests.
+- `AGENTS.md`, `AI-WORKFLOW.md` (new Step 9), `CHECKLIST.md`,
+  `README.md` updated: report is a mandatory last step.
+
 ## 1.1.0 — 2026-12-06
 
 Zero-warning + evidence-first upgrade: skills now forbid guessing

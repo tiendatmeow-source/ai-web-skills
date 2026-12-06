@@ -48,13 +48,16 @@ the page or amend the brief with a reason. Never silently drift.
 
 ## How to report a review
 
-End with a short, honest summary:
+End with the mandatory Markdown report, not just a response summary:
 
-- What the screenshots showed (desktop + mobile)
-- What the checker said (PASS/WARN/FAIL counts)
-- What you fixed, in order
-- What you did not check and why (e.g. "could not view images,
-  ran numeric overflow checks instead")
+- Copy `docs/REPORT-TEMPLATE.md` to `BAO-CAO-<ten>-<date>.md`.
+- Include screenshot findings, exact checker output, every fix, and
+  what you could not check.
+- Verify the file with `tools/verify-report.py` (ĐẠT required).
+- Present the report file to the user. Follow
+  `skills/mandatory-report/SKILL.md`.
+
+Then give a short response summary that links the report by filename.
 
 ## Checklist
 
@@ -64,3 +67,4 @@ End with a short, honest summary:
 - [ ] Brief fields each pointed to in the implementation
 - [ ] Keyboard, reduced motion, dark mode verified
 - [ ] Fix list recorded with before/after evidence
+- [ ] Mandatory MD report created, verified, and presented to user

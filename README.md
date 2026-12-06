@@ -10,7 +10,7 @@ Copilot…) làm web đẹp, tự kiểm tra bằng ảnh chụp, và viết cop
 người thật. Mở `AGENTS.md` để AI đọc hướng dẫn, hoặc copy thư mục
 `skills/<tên>/` vào thư mục skills của công cụ bạn dùng.
 
-## Skills included / Các skill đi kèm (10 skill)
+## Skills included / Các skill đi kèm (11 skill)
 
 | Skill | What it does |
 |-------|--------------|
@@ -24,6 +24,7 @@ người thật. Mở `AGENTS.md` để AI đọc hướng dẫn, hoặc copy th
 | `content-honesty` | No invented numbers, no placeholders, no fake testimonials |
 | `design-review` | Evidence-based review: screenshots + checker + fix list |
 | `evidence-first` | No guessing, no subjective claims: reproduce, measure, fix every warning/error until 0 FAIL / 0 WARN |
+| `mandatory-report` | Every finished web gets a Markdown report file sent to the user; verifier web checks it |
 
 ## Docs / Tài liệu
 
@@ -36,6 +37,11 @@ người thật. Mở `AGENTS.md` để AI đọc hướng dẫn, hoặc copy th
 | `docs/PROMPT-TEMPLATES.md` | Copy-paste prompts (EN + VI) |
 | `docs/DESIGN-SYSTEM.md` | Tokens: palette, type, radius, glass, easing |
 | `docs/TROUBLESHOOTING.md` | Playwright, glass, mobile, checker fixes |
+| `docs/REPORT-TEMPLATE.md` + `docs/REPORT-GUIDE.md` | Mandatory report template and how to verify reports |
+| `examples/report-verifier.html` + `examples/report-verifier-check.mjs` | Offline-first web app and real-browser responsive/tamper smoke test |
+| `tools/generate-report.py` | Scaffold report with real checker output and page SHA-256 |
+| `tools/verify-report.py` | CLI verifier: all 8 headings, exact checker counts, declared author, page hash |
+| `tools/test-report-verifier.py` + `tools/test-report-verifier-web.mjs` | CLI and browser smoke tests: correct report, tampered hash/count, missing section |
 
 ## Quick start / Bắt đầu nhanh
 
@@ -51,6 +57,12 @@ npm i -D @playwright/test && npx playwright install chromium
 python3 -m http.server 8000 &
 node examples/playwright-check.mjs http://localhost:8000/examples/trang-gioi-thieu.html
 # → view screenshots/desktop-1440.png and screenshots/mobile-390.png
+
+# 4. After EVERY finished web, scaffold + fill + verify + send a report
+python3 tools/generate-report.py path/to/page.html --name page-slug
+# Fill all remaining sections, then:
+python3 tools/verify-report.py path/to/page.html BAO-CAO-page-slug-YYYY-MM-DD.md
+# Must return ĐẠT. Also open examples/report-verifier.html for the browser verifier.
 ```
 
 ## Example / Ví dụ

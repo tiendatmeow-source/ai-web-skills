@@ -77,8 +77,11 @@ python3 examples/playwright-check.py http://localhost:8000/examples/trang-gioi-t
   content must render without interaction.
 - **Mobile first when in doubt.** Most truncation/overflow bugs only
   appear at 390px. Check mobile before desktop if time is short.
-- **Record what you fixed.** End your turn with a short list: what the
-  screenshot showed, what you changed, what the re-check showed.
+- **Record what you fixed.** Put screenshot findings, exact checker
+  output, fixes, and unverified items in the mandatory Markdown report
+  (`skills/mandatory-report/SKILL.md`). Verify it and present the file
+  to the user. The report verifier checks that viewport sizes are
+  declared; it does not view or authenticate screenshot pixels.
 
 ## Playwright MCP (optional, for Claude Code / Cursor)
 

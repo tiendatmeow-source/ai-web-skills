@@ -15,6 +15,7 @@ order when building web pages with this repo.
 | Stats, pricing, testimonials | `skills/content-honesty/SKILL.md` |
 | Keyboard, contrast, screen reader | `skills/accessibility-first/SKILL.md` |
 | Any task — no guessing, zero warnings | `skills/evidence-first/SKILL.md` (always, with the task skill) |
+| Finished a web page — report required | `skills/mandatory-report/SKILL.md` (always, last step) |
 
 Load the smallest set that covers the task. Do not load every skill
 for every task.
@@ -27,8 +28,13 @@ for every task.
 4. Run `python3 tools/check.py <page>` (strict) — 0 FAIL, 0 WARN required. Fix every warning immediately; never ship with warnings "justified".
 5. Playwright: screenshot at 1440×900 and 390×844, **view both**,
    fix one issue at a time, re-screenshot.
-6. Report with evidence: screenshots showed / checker said /
-   fixed / not checked.
+6. Scaffold the mandatory Markdown report (`skills/mandatory-report`):
+   `python3 tools/generate-report.py <page.html> --name <slug>`.
+   Fill all 8 sections from `docs/REPORT-TEMPLATE.md`, paste real tool
+   output, declare the author/agent, retain the generated page SHA-256.
+7. Verify with `tools/verify-report.py` or `examples/report-verifier.html`
+   (must be ĐẠT), then present the report file to the user with its
+   exact filename. No report = task not done. See `docs/REPORT-GUIDE.md`.
 
 Full workflow: `docs/AI-WORKFLOW.md`. Playwright details:
 `docs/PLAYWRIGHT-GUIDE.md`. Checklist: `docs/CHECKLIST.md`.
@@ -54,9 +60,9 @@ Full workflow: `docs/AI-WORKFLOW.md`. Playwright details:
 ## Repo layout
 
 ```
-skills/       One folder per skill, each with SKILL.md
-docs/         Guides, workflow, checklist, prompt templates
-examples/     Working example page + Playwright check scripts
-tools/        check.py (static checker), validate-skills.py
-.github/      CI workflow running the Playwright check
+skills/       One folder per skill, each with SKILL.md (11 skills)
+docs/         Guides, workflow, checklist, prompts, report template
+examples/     Example page, Playwright scripts, report-verifier web
+tools/        Static checker, report scaffold/verifier/tests, validator
+.github/      CI: static checks, skill validation, verifier tests, Playwright
 ```
