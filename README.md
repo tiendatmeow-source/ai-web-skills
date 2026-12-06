@@ -38,7 +38,7 @@ người thật. Mở `AGENTS.md` để AI đọc hướng dẫn, hoặc copy th
 | `docs/DESIGN-SYSTEM.md` | Tokens: palette, type, radius, glass, easing |
 | `docs/TROUBLESHOOTING.md` | Playwright, glass, mobile, checker fixes |
 | `docs/REPORT-TEMPLATE.md` + `docs/REPORT-GUIDE.md` | Mandatory report template and how to verify reports |
-| `examples/report-verifier.html` + `examples/report-verifier-check.mjs` | Offline-first web app and real-browser responsive/tamper smoke test |
+| `examples/report-verifier.html` + `examples/report-verifier-check.mjs` | [Live web verifier](https://ai-web-report-verifier-eight.vercel.app/) · source + real-browser responsive/tamper smoke test |
 | `tools/generate-report.py` | Scaffold report with real checker output and page SHA-256 |
 | `tools/verify-report.py` | CLI verifier: all 8 headings, exact checker counts, declared author, page hash |
 | `tools/test-report-verifier.py` + `tools/test-report-verifier-web.mjs` | CLI and browser smoke tests: correct report, tampered hash/count, missing section |

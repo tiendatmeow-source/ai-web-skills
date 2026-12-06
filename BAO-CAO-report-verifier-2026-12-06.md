@@ -8,7 +8,8 @@
 - Concept: Proofline — lớp kính xanh đêm, giao diện chia đôi để so sánh trang với báo cáo; ưu tiên minh bạch về giới hạn xác thực.
 - Người/agent thực hiện: Arena.ai Agent Mode.
 - Công cụ / model: Agent Mode; không khai báo tên model.
-- Repo + commit: `https://github.com/tiendatmeow-source/ai-web-skills`, nhánh `main`; phiên bản v1.2.0 đang trong quá trình phát hành khi lập báo cáo.
+- Repo + commit phát hành skill/web v1.2.0: `https://github.com/tiendatmeow-source/ai-web-skills`, nhánh `main`, commit `1984bd519d0959b273e81c18cf68ceeb49daf638`. Bản ghi deployment này được cập nhật sau đó.
+- Production URL: `https://ai-web-report-verifier-eight.vercel.app/` (Vercel project `ai-web-report-verifier`).
 - SHA-256 của file trang: `84d93019e9162e24fd5fcc9610804e86664c3a5e141b0951e9eb2eb46039b66c`
 
 Thông tin tác giả là tự khai báo. SHA-256 ràng buộc báo cáo với đúng nội dung trang tại thời điểm kiểm tra nhưng không chứng minh danh tính hay xác thực ảnh chụp.
@@ -54,6 +55,8 @@ Checker cuối cùng (`python3 tools/check.py examples/report-verifier.html`):
 
 - CLI verifier tests: `6/6 report verifier tests passed` (valid report, hash tamper, checker claim mismatch, PASS-count mismatch, missing heading, report generation).
 - Browser verifier smoke tests: `3/3 browser-verifier smoke tests passed` (demo verdict, page-hash tamper, false checker claim).
+- Vercel production URL: HTTP `200`; downloaded HTML SHA-256 matched local `examples/report-verifier.html`: `84d93019e9162e24fd5fcc9610804e86664c3a5e141b0951e9eb2eb46039b66c`.
+- GitHub remote `main` matched local commit `1984bd519d0959b273e81c18cf68ceeb49daf638` after push.
 - Screenshot viewports required by the workflow: 1440×900 and 390×844. No real browser screenshots were captured or viewed in this environment; see “Not verified”.
 
 ## 4. Fixed / Đã sửa
@@ -71,8 +74,10 @@ Checker cuối cùng (`python3 tools/check.py examples/report-verifier.html`):
 
 - Chạy lại đúng checker trên trang: `python3 tools/check.py examples/report-verifier.html`.
 - Kết quả cuối: `21 checks — 0 FAIL, 0 WARN, 21 PASS`.
-- Chạy `python3 tools/verify-report.py examples/report-verifier.html BAO-CAO-report-verifier-2026-12-06.md` sau khi hoàn tất báo cáo; verdict phải là ĐẠT.
+- Chạy `python3 tools/verify-report.py examples/report-verifier.html BAO-CAO-report-verifier-2026-12-06.md` sau khi hoàn tất báo cáo; verdict: ĐẠT.
 - Smoke tests: CLI `6/6`, web `3/3` đều PASS.
+- Deploy production: `https://ai-web-report-verifier-eight.vercel.app/`; HTTP 200 và SHA-256 nội dung tải về khớp file local.
+- Push repo: `main` tại commit `1984bd519d0959b273e81c18cf68ceeb49daf638`.
 
 ## 6. Not verified / Chưa kiểm tra
 
