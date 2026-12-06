@@ -27,3 +27,5 @@ Skills in this repo:
 - `mobile-first-design` — breakpoints, snap, safe areas.
 - `content-honesty` — no invented numbers or placeholders.
 - `design-review` — evidence-based review before shipping.
+- `evidence-first` — no guessing, no subjective claims; fix every
+  warning/error until tools report zero. Load with every task.

@@ -179,6 +179,19 @@ user actually performs.
 | `backdrop-filter` missing in screenshot | Headless Chromium too old | Update Playwright; add opaque fallback anyway |
 | Timeout on `waitForSelector` | Selector wrong after re-render | Use `getByRole`/`getByText` (accessible queries) |
 
+## 8b. No guessing — evidence rules for Playwright work
+
+- Reproduce first: run the check, capture the exact error/screenshot,
+  then fix. Never fix a bug you have not reproduced.
+- Every console error, failed request, and overflow is a failure.
+  Fix it in the same session and re-run the full script.
+- Never claim "it works" without the script output (0 errors,
+  no overflow) and screenshots you viewed.
+- If you cannot view screenshots, run the numeric checks and state
+  it honestly. Do not guess what the page looks like.
+- End with the evidence report from `skills/evidence-first/SKILL.md`:
+  reproduced / measured / fixed / re-verified / not verified.
+
 ## 9. CI integration
 
 `.github/workflows/playwright.yml` in this repo runs the check script

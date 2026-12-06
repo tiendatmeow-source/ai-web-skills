@@ -245,10 +245,14 @@ every time:
    price/figure text, a tag covering a date chip, truncated labels on
    mobile, a footer column orphaned on its own row, blank full-page
    screenshots from hidden sections.
-3. Run the checker: `python3 check.py your-page.html` — it scans for
-   external requests, placeholders, banned hex values, ALL-CAPS labels,
-   monospace labels, missing viewport/reduced-motion/focus styles, and
-   radius inconsistency.
+3. Run the checker: `python3 check.py your-page.html` (strict mode
+   by default). It scans for external requests, placeholders, banned
+   hex values, ALL-CAPS labels, monospace labels, missing
+   viewport/reduced-motion/focus styles, and radius inconsistency.
+   **Zero-warning policy:** 0 FAIL, 0 WARN required. Fix every
+   warning immediately in the same session — never ship with warnings
+   "justified". If a warning is a checker bug, fix the checker,
+   re-run, and show the corrected output. See `evidence-first` skill.
 4. Verify content honesty: every number sourced, no `PLACEHOLDER`,
    no lorem, no invented testimonials.
 5. Check keyboard-only navigation end to end, then check with reduced

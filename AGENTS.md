@@ -14,6 +14,7 @@ order when building web pages with this repo.
 | Mobile layout | `skills/mobile-first-design/SKILL.md` |
 | Stats, pricing, testimonials | `skills/content-honesty/SKILL.md` |
 | Keyboard, contrast, screen reader | `skills/accessibility-first/SKILL.md` |
+| Any task — no guessing, zero warnings | `skills/evidence-first/SKILL.md` (always, with the task skill) |
 
 Load the smallest set that covers the task. Do not load every skill
 for every task.
@@ -23,7 +24,7 @@ for every task.
 1. Write the 16-field build brief. Review against the ban list.
 2. Draft copy first. Humanize it. Verify no invented numbers.
 3. Build single-file, no external requests.
-4. Run `python3 tools/check.py <page>` — 0 FAIL required.
+4. Run `python3 tools/check.py <page>` (strict) — 0 FAIL, 0 WARN required. Fix every warning immediately; never ship with warnings "justified".
 5. Playwright: screenshot at 1440×900 and 390×844, **view both**,
    fix one issue at a time, re-screenshot.
 6. Report with evidence: screenshots showed / checker said /
@@ -34,6 +35,13 @@ Full workflow: `docs/AI-WORKFLOW.md`. Playwright details:
 
 ## Hard rules
 
+- **Evidence first, no guessing.** Reproduce before fixing, measure
+  before claiming, view screenshots before declaring done. Banned
+  without evidence: "should work", "looks good", "probably fine".
+  End every task with the evidence report in
+  `skills/evidence-first/SKILL.md`.
+- **Zero warnings, zero errors.** Any WARN/FAIL from any tool is
+  fixed in the same session and the tool is re-run until clean.
 - Never invent statistics, testimonials, or placeholders.
 - Never declare a page done without screenshots you actually viewed
   (or numeric checks + an honest statement that you could not view).

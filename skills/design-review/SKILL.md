@@ -15,9 +15,11 @@ looked at, a checker you ran, and a fix list you worked through.
    `skills/playwright-visual-check/SKILL.md`).
 2. **Look at both images.** Read them like a stranger who has never
    seen the brief. What do you notice first? What is confusing?
-3. **Run the checker:** `python3 tools/check.py page.html`.
-   Zero FAILs required. WARNs must be reviewed and justified in
-   writing, not ignored.
+3. **Run the checker:** `python3 tools/check.py page.html`
+   (strict mode). **0 FAIL, 0 WARN required.** Fix every warning
+   immediately — never ship with warnings "justified". If a warning
+   is a checker bug, fix the checker and re-run. See
+   `skills/evidence-first/SKILL.md`.
 4. **Fix one issue**, re-screenshot, repeat. Record what each
    screenshot showed and what changed.
 5. **Verify content honesty** (see `skills/content-honesty/SKILL.md`):
@@ -57,7 +59,7 @@ End with a short, honest summary:
 ## Checklist
 
 - [ ] Screenshots at 1440 + 390 viewed by the reviewer
-- [ ] Checker: 0 FAIL, WARNs justified in writing
+- [ ] Checker (strict): 0 FAIL, 0 WARN — every warning fixed, re-run clean
 - [ ] Known failure list checked item by item
 - [ ] Brief fields each pointed to in the implementation
 - [ ] Keyboard, reduced motion, dark mode verified

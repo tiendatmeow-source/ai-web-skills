@@ -46,7 +46,8 @@ Copy this list into your task and tick each item with evidence.
 
 ## Verification (evidence required)
 
-- [ ] `python3 tools/check.py page.html` — 0 FAIL, WARNs justified
+- [ ] `python3 tools/check.py page.html` (strict) — 0 FAIL, 0 WARN, every warning fixed and re-run clean
+- [ ] Evidence-first: every claim backed by a measurement/screenshot; no guessing, no subjective "looks good" without proof
 - [ ] Playwright screenshots at 1440×900 and 390×844 **viewed**
 - [ ] Console errors: zero. Failed requests: zero.
 - [ ] Known failure list checked (gutters, truncation, covering

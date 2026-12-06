@@ -10,7 +10,7 @@ Copilot…) làm web đẹp, tự kiểm tra bằng ảnh chụp, và viết cop
 người thật. Mở `AGENTS.md` để AI đọc hướng dẫn, hoặc copy thư mục
 `skills/<tên>/` vào thư mục skills của công cụ bạn dùng.
 
-## Skills included / Các skill đi kèm
+## Skills included / Các skill đi kèm (10 skill)
 
 | Skill | What it does |
 |-------|--------------|
@@ -23,6 +23,7 @@ người thật. Mở `AGENTS.md` để AI đọc hướng dẫn, hoặc copy th
 | `mobile-first-design` | Recompose per breakpoint, snap carousels, safe areas |
 | `content-honesty` | No invented numbers, no placeholders, no fake testimonials |
 | `design-review` | Evidence-based review: screenshots + checker + fix list |
+| `evidence-first` | No guessing, no subjective claims: reproduce, measure, fix every warning/error until 0 FAIL / 0 WARN |
 
 ## Docs / Tài liệu
 

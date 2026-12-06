@@ -61,7 +61,9 @@ number sourced, no placeholders, no invented testimonials.
 python3 tools/check.py your-page.html
 ```
 
-Zero FAILs required. Justify every WARN in writing.
+Strict mode: **0 FAIL, 0 WARN required.** Fix every warning
+immediately in the same session. Never ship with warnings
+"justified". Re-run until clean (see `skills/evidence-first`).
 
 ## Step 6 — Playwright visual check (mandatory)
 
@@ -74,6 +76,9 @@ node examples/playwright-check.mjs http://localhost:8000/your-page.html
 
 View both screenshots (1440 + 390). Fix one issue at a time,
 re-screenshot after each fix. Record the fix list.
+**No guessing:** never claim a fix worked without re-running the
+same reproduction. Never use "should work" / "probably fine"
+without a measurement. See `skills/evidence-first/SKILL.md`.
 
 ## Step 7 — Design review
 
@@ -83,12 +88,13 @@ dark mode verified.
 
 ## Step 8 — Ship and report
 
-Report honestly:
+Report with the evidence format (`skills/evidence-first/SKILL.md`):
 
-- What the screenshots showed (desktop + mobile)
-- Checker results (PASS/WARN/FAIL)
-- What you fixed, in order
-- What you did not check and why
+- Reproduced: exact command/page + result
+- Measured: checker output (must be 0 FAIL, 0 WARN), screenshots
+- Fixed: each warning/error + the change that fixed it
+- Re-verified: same reproduction, now passing
+- Not verified: what you could not check, and why
 
 ## Skill routing cheat-sheet
 
@@ -101,6 +107,7 @@ Report honestly:
 | Mobile layout problems | `mobile-first-design` |
 | Stats, testimonials, pricing | `content-honesty` |
 | Keyboard/contrast/screen reader | `accessibility-first` |
+| Every task (no guessing, zero warnings) | `evidence-first` — load with the task skill |
 
 Load the smallest set that covers the task. Loading every skill for
 every task wastes context and produces muddled output.

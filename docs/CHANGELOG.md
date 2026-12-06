@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.1.0 — 2026-12-06
+
+Zero-warning + evidence-first upgrade: skills now forbid guessing
+and subjective claims, and require fixing every warning/error
+immediately until tools report zero.
+
+- New skill `evidence-first`: reproduce before fixing, measure
+  before claiming, view before declaring done, fix every WARN/FAIL
+  in the same session, end every task with an evidence report.
+- `tools/check.py` v2: strict mode by default (WARN = FAIL),
+  fixed radius/gradient parsing (tokens + blob morph excluded,
+  masks excluded), `--no-strict` for legacy runs only.
+- Example page: all border-radius and background gradients
+  consolidated into `--radius-*` / `--grad-*` tokens.
+  Checker result: **21 PASS, 0 WARN, 0 FAIL** (was 19/2/0).
+- Updated `AGENTS.md`, `AI-WORKFLOW.md`, `CHECKLIST.md`,
+  `design-review`, `frontend-design-pro`, `PLAYWRIGHT-GUIDE.md`,
+  `README.md` to the zero-warning policy (no more "justify WARNs").
+
 ## 1.0.0 — 2026-12-06
 
 Initial release: AI Web Skills, a collection of agent skills for
