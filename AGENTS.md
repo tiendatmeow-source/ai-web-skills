@@ -7,7 +7,7 @@ order when building web pages with this repo.
 
 | Task | Load these skills (in order) |
 |------|------------------------------|
-| New page or redesign | `skills/frontend-design-pro/SKILL.md`, then `docs/AI-WORKFLOW.md` |
+| New page or redesign | `skills/design-intelligence/SKILL.md` + `skills/frontend-design-pro/SKILL.md`, then `docs/AI-WORKFLOW.md` |
 | After building, before "done" | `skills/playwright-visual-check/SKILL.md`, then `skills/design-review/SKILL.md` |
 | Writing or editing prose | `skills/humanizer/SKILL.md`, then `skills/human-copywriting/SKILL.md` |
 | Adding animation | `skills/motion-and-interaction/SKILL.md` |
@@ -22,19 +22,27 @@ for every task.
 
 ## Mandatory workflow (summary)
 
-1. Write the 16-field build brief. Review against the ban list.
-2. Draft copy first. Humanize it. Verify no invented numbers.
-3. Build single-file, no external requests.
-4. Run `python3 tools/check.py <page>` (strict) — 0 FAIL, 0 WARN required. Fix every warning immediately; never ship with warnings "justified".
-5. Playwright: screenshot at 1440×900 and 390×844, **view both**,
-   fix one issue at a time, re-screenshot.
-6. Scaffold the mandatory Markdown report (`skills/mandatory-report`):
+1. Identify artifact, product/job, audience/context, stack, known
+   facts and assets; if redesigning, capture baseline and preserve
+   working behavior. Load `design-intelligence` + `frontend-design-pro`.
+2. Write the 16-field build brief plus `docs/DESIGN-BRIEF-TEMPLATE.md`;
+   review product fit, distinctive direction, and the anti-default list.
+3. Map user questions, content, actions and states. Draft human copy;
+   verify every claim and do not invent facts.
+4. Build in the detected stack; use design tokens, real product
+   patterns, accessible states, and mobile recomposition. Avoid
+   external requests unless the brief requires them.
+5. Run `python3 tools/check.py <page>` (strict) — 0 FAIL, 0 WARN.
+   Fix every warning/error immediately and re-run.
+6. Playwright at 1440×900 and 390×844, plus narrow/intermediate sizes
+   when relevant. **View** screenshots, test keyboard/flows, fix one
+   issue at a time and re-test.
+7. Scaffold the mandatory Markdown report (`skills/mandatory-report`):
    `python3 tools/generate-report.py <page.html> --name <slug>`.
-   Fill all 8 sections from `docs/REPORT-TEMPLATE.md`, paste real tool
-   output, declare the author/agent, retain the generated page SHA-256.
-7. Verify with `tools/verify-report.py` or `examples/report-verifier.html`
-   (must be ĐẠT), then present the report file to the user with its
-   exact filename. No report = task not done. See `docs/REPORT-GUIDE.md`.
+   Fill all 8 sections with real output, author declaration, and hash.
+8. Verify with `tools/verify-report.py` or `examples/report-verifier.html`
+   (must be ĐẠT), then present the report file to the user. No report
+   = task not done. See `docs/REPORT-GUIDE.md`.
 
 Full workflow: `docs/AI-WORKFLOW.md`. Playwright details:
 `docs/PLAYWRIGHT-GUIDE.md`. Checklist: `docs/CHECKLIST.md`.
@@ -60,9 +68,9 @@ Full workflow: `docs/AI-WORKFLOW.md`. Playwright details:
 ## Repo layout
 
 ```
-skills/       One folder per skill, each with SKILL.md (11 skills)
-docs/         Guides, workflow, checklist, prompts, report template
-examples/     Example page, Playwright scripts, report-verifier web
+skills/       One folder per skill, each with SKILL.md (12 skills)
+docs/         Guides, workflow, brief/rubric, asset truth, notices, reports
+examples/     Example pages, Playwright scripts, report-verifier web
 tools/        Static checker, report scaffold/verifier/tests, validator
 .github/      CI: static checks, skill validation, verifier tests, Playwright
 ```

@@ -6,6 +6,14 @@ version: "2.0-fable"
 updated: "2026-12-06"
 ---
 
+> **Adaptation notice:** This skill is an adapted and substantially
+> modified work based on Anthropic's `frontend-design` (Apache-2.0).
+> The original license and attribution are preserved in
+> `docs/THIRD-PARTY-NOTICES.md`; the full license is in
+> `LICENSE.txt`. Added to this repository: evidence-first policy,
+> zero-warning checker, expanded brief, local visual recipes,
+> responsive/accessibility floors, and mandatory reporting.
+
 # Frontend Design Pro — Fable-Grade Edition
 
 An upgrade of Anthropic's `frontend-design` skill, rebuilt around what
@@ -30,7 +38,22 @@ typography, layout, and motion, specific to this brief. Take aesthetic
 risk if justified. Spend boldness in one place; keep everything around it
 quiet and disciplined.
 
+**Applicability:** this file contains recipes and project-local
+examples, not universal mandates. For existing apps/frameworks, preserve
+the detected stack; for brand directions that differ from the example,
+follow the user's brief. Use `skills/design-intelligence/SKILL.md` to
+resolve whether single-file/offline, liquid glass, a particular radius,
+fixed breakpoints, a canvas, or a motion recipe actually fits. Never
+force a specific example palette or feature into an unrelated page.
+
 ## 1. Ground the design in the subject
+
+For the full cross-source workflow (baseline audit, UX evidence, product
+truth, staged polish, and visual gate), also load
+`skills/design-intelligence/SKILL.md`. Its authority order preserves
+the user's brief and existing working product; its optional search
+rules explicitly forbid inventing results from unavailable UI/UX data.
+
 
 If the brief does not name the product, name it yourself and confirm:
 one concrete subject, one audience, one primary job. The subject's
@@ -208,8 +231,10 @@ no drift, no typing, no tilt — content fully readable.
 
 Responsive is recomposition, not shrinking:
 
-- **Breakpoints:** 1024 / 860 / 560 / 380px. At each, state what changes:
-  grid columns, order, and which patterns become scroll-snap carousels.
+- **Breakpoints:** choose them from the actual content and platform.
+  1024 / 860 / 560 / 380px are example checkpoints, not mandatory
+  breakpoints. At each, state what changes: columns, order, navigation,
+  and whether any sequence merits scroll-snap.
 - **Touch:** targets ≥ 44px (52px for primary actions), chips wrap,
   inputs `font-size: 16px` to stop iOS auto-zoom.
 - **Snap carousels:** sequences (steps, galleries) become horizontal
@@ -228,8 +253,10 @@ Responsive is recomposition, not shrinking:
 - Pointer events for gestures; every gesture has a keyboard equivalent
   (`/ ` focuses chat, `Esc` closes menus, visible focus everywhere).
 - Live regions for async content (`aria-live="polite"` on chat logs).
-- Performance budget: single file, no external requests, no webfonts
-  unless the brief names them and a fallback stack is defined.
+- Performance budget: preserve the existing project architecture.
+  For a requested self-contained page, avoid external requests; otherwise
+  add only the dependencies/assets the brief and product justify, with
+  fallbacks, licensing, and measurable cost considered.
 - Print stylesheet: glass becomes plain, colours become ink-safe.
 - `forced-colors` support: borders and focus remain visible in Windows
   High Contrast.
@@ -272,7 +299,7 @@ every time:
 - [ ] Screenshots at 1440 + 390 reviewed; fix list applied
 - [ ] Keyboard, focus, live regions, contrast verified
 - [ ] Mobile recomposition verified (snap, safe-area, no overflow)
-- [ ] Single file, no external requests (unless brief says otherwise)
+- [ ] Architecture/dependencies fit the existing stack and brief; external requests/assets have a reason and fallback
 
 ## 13. Worked example — "Trợ lý Arena" (this skill in action)
 

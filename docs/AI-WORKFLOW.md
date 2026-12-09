@@ -2,13 +2,21 @@
 
 The step-by-step workflow an AI agent follows to produce a web page
 with the best results using this repo's skills. Follow it in order.
-Do not skip steps 2, 6, or 7 — they are where quality is won or lost.
+Do not skip the product brief, browser visual check, review, or mandatory report; they are where quality and honest delivery are won or lost.
 
-## Step 1 — Read the brief, name the subject
+## Step 1 — Establish product truth and baseline
 
-Identify: one concrete subject, one audience, one primary job. If the
-brief does not name them, propose them and confirm. Write the concept
-in one sentence (archetype or tradition + twist).
+Load `skills/design-intelligence/SKILL.md` and
+`skills/frontend-design-pro/SKILL.md`. Identify the artifact type,
+product/job, audience/context, primary action, known facts/assets, and
+unknowns. Detect the actual stack from repository files; do not guess.
+For a redesign, capture the current UI and list behavior/content to
+preserve before changing it. Classify findings as bug, usability risk,
+visual mismatch, or optional preference. No redesign-by-fashion.
+
+Use `docs/DESIGN-BRIEF-TEMPLATE.md` to record evidence and decisions.
+If the user gave creative freedom, choose a direction and proceed;
+ask only when a missing fact or decision materially blocks the task.
 
 ## Step 2 — Write the build brief (16 fields)
 
@@ -31,8 +39,12 @@ Use the template in `skills/frontend-design-pro/SKILL.md` §2:
 15. Engineering floors — canvas DPR, loop pause, keyboard parity
 16. Self-check — screenshot sizes, fix list, checker script
 
-Review the brief against the ban list (§4 of the skill). Revise any
-part that reads like the generic default. Say what changed and why.
+Review the brief against the ban list (§4 of the skill) and the
+product-fit test in `design-intelligence`: could this direction be
+reused unchanged for three unrelated products? If yes, derive it again
+from product facts/assets/audience. Record variance, density, motion,
+and material as dials (not fixed recipes). Revise generic defaults;
+say what changed and why.
 
 ## Step 3 — Write the copy first (humanizer + copywriting)
 
@@ -46,14 +58,24 @@ Draft all copy before coding. Run it through:
 Verify content honesty (`skills/content-honesty/SKILL.md`): every
 number sourced, no placeholders, no invented testimonials.
 
-## Step 4 — Build
+## Step 4 — Structure, then build in the detected stack
 
-- Single file, no external requests (unless the brief justifies them).
-- System font stacks (Vietnamese-safe if the copy is Vietnamese).
-- Tokens first: palette, type scale, radius, easing, glass tokens.
-- Motion only from the brief's named mechanisms.
-- Accessibility built in from the start (see
-  `skills/accessibility-first/SKILL.md`).
+First map each section/component to user question → truthful content →
+action → state. Follow the existing framework and component system;
+use a self-contained single file only when it fits the project/task.
+
+- Tokens first: semantic palette, type scale, spacing, radius, motion,
+  and material tokens; avoid raw one-off values.
+- Assets must be real, user-owned, appropriately licensed, or clearly
+  marked as illustrative stand-ins (`docs/ASSET-AND-COPY-TRUTH.md`).
+- One or two signature moments at most, justified by the subject; no
+  decorative effect pile.
+- Use system/Vietnamese-safe fonts when external font loading isn't
+  justified. Don't add external requests unless the brief needs them.
+- Motion only from named mechanisms and with reduced-motion behavior.
+- Accessibility and interaction states from the start; see
+  `skills/accessibility-first/SKILL.md` and
+  `skills/design-intelligence/SKILL.md`.
 
 ## Step 5 — Static check
 
@@ -74,27 +96,33 @@ python3 -m http.server 8000 &
 node examples/playwright-check.mjs http://localhost:8000/your-page.html
 ```
 
-View both screenshots (1440 + 390). Fix one issue at a time,
-re-screenshot after each fix. Record the fix list.
-**No guessing:** never claim a fix worked without re-running the
-same reproduction. Never use "should work" / "probably fine"
-without a measurement. See `skills/evidence-first/SKILL.md`.
+Capture 1440×900 and 390×844, plus 1024/768 or 320 CSS px when
+relevant. **View** desktop and mobile screenshots. Run browser-console,
+failed-request, overflow, keyboard and primary-flow checks. Fix one
+issue at a time and re-run the same reproduction. Record the evidence
+and remaining limits. Never claim a fix worked without re-running it;
+never claim to have viewed an image you could not see. See
+`skills/evidence-first/SKILL.md` and the concrete review questions in
+`docs/DESIGN-REVIEW-RUBRIC.md`.
 
-## Step 7 — Design review
+## Step 7 — Design review (no score theatre)
 
-Follow `skills/design-review/SKILL.md`: known failure list, brief
-fields pointed to in the implementation, keyboard + reduced motion +
-dark mode verified.
+Follow `skills/design-review/SKILL.md` and
+`docs/DESIGN-REVIEW-RUBRIC.md`: known failure list, product/brief fit,
+visible interface states, keyboard/reduced motion, responsive behavior,
+and asset/copy truth. Point out the evidence. Preserve working behavior
+on redesigns; call a preference a preference. Do not average a serious
+accessibility or product-truth blocker into a flattering score.
 
-## Step 8 — Ship and report
+## Step 8 — Evidence summary
 
-Report with the evidence format (`skills/evidence-first/SKILL.md`):
+Record in `skills/evidence-first/SKILL.md` format:
 
-- Reproduced: exact command/page + result
-- Measured: checker output (must be 0 FAIL, 0 WARN), screenshots
-- Fixed: each warning/error + the change that fixed it
+- Reproduced: exact command/page/interaction + result
+- Measured: exact checker output, browser sizes/results, screenshots
+- Fixed: each warning/error + exact change and retest
 - Re-verified: same reproduction, now passing
-- Not verified: what you could not check, and why
+- Not verified: what could not be checked and why
 
 ## Step 9 — Mandatory report (last step, always)
 
@@ -115,7 +143,7 @@ fix the page or the report, re-verify, re-send.
 
 | Situation | Skill to load |
 |-----------|---------------|
-| Any new page or redesign | `frontend-design-pro` |
+| Any new page or redesign | `design-intelligence` + `frontend-design-pro` |
 | After building, before "done" | `playwright-visual-check` + `design-review` |
 | Writing/editing any prose | `humanizer` + `human-copywriting` |
 | Adding animation/interaction | `motion-and-interaction` |

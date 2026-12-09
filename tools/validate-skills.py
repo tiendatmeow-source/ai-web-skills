@@ -43,5 +43,54 @@ for skill_dir in sorted((ROOT / "skills").iterdir()):
         print(f"[WARN] {label}: SKILL.md is short ({len(text)} chars) — consider more detail")
     print(f"[PASS] {label}: name + description OK ({len(text)} chars)")
 
+# Repository integration checks: routes and attribution files must not drift.
+skill_dirs = sorted(p.name for p in (ROOT / "skills").iterdir() if p.is_dir())
+readme = (ROOT / "README.md").read_text(encoding="utf-8")
+agents = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
+master = (ROOT / "SKILL.md").read_text(encoding="utf-8")
+count = re.search(r"Skills included[^\n]*\((\d+) skill", readme, re.I)
+if not count or int(count.group(1)) != len(skill_dirs):
+    print(f"[FAIL] README skill count does not match directories ({len(skill_dirs)})")
+    failures += 1
+else:
+    print(f"[PASS] README skill count matches ({len(skill_dirs)})")
+for skill in skill_dirs:
+    if f"`{skill}`" not in readme:
+        print(f"[FAIL] README missing skill listing: {skill}")
+        failures += 1
+    route = ROOT / "skills" / skill / "SKILL.md"
+    if str(route.relative_to(ROOT)) in agents and not route.is_file():
+        print(f"[FAIL] AGENTS route missing: {route.relative_to(ROOT)}")
+        failures += 1
+required_docs = [
+    "docs/DESIGN-BRIEF-TEMPLATE.md", "docs/DESIGN-REVIEW-RUBRIC.md",
+    "docs/ASSET-AND-COPY-TRUTH.md", "docs/THIRD-PARTY-NOTICES.md",
+    "NOTICE", "LICENSE.txt", "licenses/Apache-2.0.txt",
+    "licenses/CC-BY-4.0.txt",
+]
+for rel in required_docs:
+    if not (ROOT / rel).is_file():
+        print(f"[FAIL] Required design integration / notice file missing: {rel}")
+        failures += 1
+    else:
+        print(f"[PASS] Required file present: {rel}")
+for source, repo in [
+    ("Anthropic `frontend-design`", "anthropics/skills"),
+    ("NextLevelBuilder `ui-ux-pro-max-skill`", "nextlevelbuilder/ui-ux-pro-max-skill"),
+    ("Leonxlnx `taste-skill`", "leonxlnx/taste-skill"),
+    ("Damir Sokolovsky `unslop`", "heydamir/unslop"),
+]:
+    notices = (ROOT / "docs/THIRD-PARTY-NOTICES.md").read_text(encoding="utf-8")
+    if source not in notices or repo not in notices:
+        print(f"[FAIL] Source attribution incomplete: {source}")
+        failures += 1
+    else:
+        print(f"[PASS] Source attribution present: {source}")
+if "design-intelligence" not in master or "design-intelligence" not in agents:
+    print("[FAIL] Master skill / AGENTS does not route visual tasks through design-intelligence")
+    failures += 1
+else:
+    print("[PASS] Master routing includes design-intelligence")
+
 print(f"\n{'FAIL' if failures else 'PASS'}: {failures} failure(s)")
 sys.exit(1 if failures else 0)

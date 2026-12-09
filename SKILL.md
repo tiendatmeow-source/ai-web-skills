@@ -1,20 +1,25 @@
 ---
 name: ai-web-skills
-description: Master skill for AI-built web pages. Routes to frontend-design-pro, playwright-visual-check, humanizer, and human skills. Use when building, redesigning, or reviewing any web page with AI.
+description: Master skill for AI-built web pages. Routes visual work through design-intelligence and frontend-design-pro, then to the smallest required UX, accessibility, copy, motion, mobile, verification, and reporting skills.
 license: MIT
 ---
 
 # AI Web Skills — master skill
 
-This repo's entry point. For any web task, load the specific skills
-listed in `AGENTS.md` and follow `docs/AI-WORKFLOW.md`.
+This repo's entry point. For every visual web task, load
+`skills/design-intelligence/SKILL.md` with
+`skills/frontend-design-pro/SKILL.md`, then route to the smallest
+specialist set in `AGENTS.md` and follow `docs/AI-WORKFLOW.md`.
 
-The one-sentence version: **write a brief, write human copy, build
-single-file, check statically, screenshot at 1440 + 390 and look at
-the screenshots, fix one thing at a time, report with evidence.**
+The one-sentence version: **understand the product, write a specific
+brief and truthful copy, build in the detected stack, check statically
+and in a real browser, inspect desktop/mobile, fix from evidence, and
+send the verified Markdown report.**
 
 Skills in this repo:
 
+- `design-intelligence` — product truth, evidence-led audit, UI/UX
+  priorities, art direction, staged polish, and the visual gate.
 - `frontend-design-pro` — distinctive design, anti-default, liquid
   glass, mobile recomposition, honest motion.
 - `playwright-visual-check` — Playwright screenshots and the AI
@@ -31,6 +36,11 @@ Skills in this repo:
   warning/error until tools report zero. Load with every task.
 - `mandatory-report` — every finished web gets an MD report sent to
   the user; report must pass CLI/web verification before delivery.
+
+For all design tasks, use the product-specific brief template,
+record source/asset truth, and review using `docs/DESIGN-REVIEW-RUBRIC.md`.
+See `docs/THIRD-PARTY-NOTICES.md` for the sources and licensing boundaries
+behind the design synthesis.
 
 After the visual and static checks, finish with the mandatory report:
 run `tools/generate-report.py`, fill all 8 sections with real

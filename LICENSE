@@ -22,9 +22,19 @@ SOFTWARE.
 
 ---
 
-Attribution notes:
-- skills/humanizer is adapted from blader/humanizer (MIT License),
-  https://github.com/blader/humanizer — see that file's header.
-- skills/frontend-design-pro is an upgrade of Anthropic's
-  frontend-design skill. Anthropic's skill terms are in its
-  LICENSE.txt upstream; this upgrade inherits those terms.
+License scope and third-party components:
+- This MIT license applies to original repository content except where
+  a file, `NOTICE`, or `docs/THIRD-PARTY-NOTICES.md` identifies separate
+  third-party material and terms.
+- `skills/frontend-design-pro/SKILL.md` is an adapted and modified work
+  based on Anthropic's frontend-design, under Apache-2.0. The complete
+  license is included in `LICENSE.txt` and `licenses/Apache-2.0.txt`;
+  changes and attribution are in `NOTICE`.
+- `skills/design-intelligence/SKILL.md` contains original summaries and
+  attribution to four design references; see `NOTICE` and
+  `docs/THIRD-PARTY-NOTICES.md`. No upstream search dataset or source
+  implementation is bundled.
+- `skills/humanizer` is adapted from blader/humanizer (MIT); see its
+  header and the original attribution in this file.
+- License texts included for reference: `licenses/Apache-2.0.txt` and
+  `licenses/CC-BY-4.0.txt`. The relevant notices identify each scope.

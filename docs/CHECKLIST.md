@@ -3,15 +3,21 @@
 Copy this list into your task and tick each item with evidence.
 "Done" means checked, not assumed.
 
-## Brief & concept
+## Product truth & concept
 
+- [ ] Artifact type, product/job, audience/context, primary action, stack identified
+- [ ] Existing behavior/content captured and preservation list made for redesign
+- [ ] Facts, claims, assets, rights and unknowns recorded (see `docs/ASSET-AND-COPY-TRUTH.md`)
+- [ ] Audit findings classified: bug, usability risk, visual mismatch, or preference
 - [ ] Subject, audience, job named in one sentence each
 - [ ] Concept named (archetype/tradition + twist)
 - [ ] Build brief written (16 fields) and reviewed against ban list
 - [ ] Palette: 4–6 named hex, each with a job
 - [ ] Radius system: one panel radius, pills justified
 - [ ] Hero is the subject's most characteristic thing
-- [ ] One bold thing identified; everything else quiet
+- [ ] One signature moment identified and traced to product; everything else supports it
+- [ ] Design direction would not fit unrelated products unchanged
+- [ ] No decorative pattern, visual asset, animation, number, or UI label without a job
 
 ## Copy & content
 
@@ -33,7 +39,7 @@ Copy this list into your task and tick each item with evidence.
 
 - [ ] Skip link, landmarks, labelled inputs, `lang` set
 - [ ] `:focus-visible` styled; `Esc` closes menus
-- [ ] Contrast ≥ 4.5:1 light AND dark, worst-case background
+- [ ] Contrast measured: 4.5:1 normal text, 3:1 large text/UI graphics; all supported themes and worst-case surfaces
 - [ ] `aria-live` on async regions; touch targets ≥ 44px
 - [ ] `forced-colors` and print styles present
 

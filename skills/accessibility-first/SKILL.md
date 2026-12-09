@@ -4,7 +4,13 @@ description: Build accessible web pages by default. Keyboard navigation, visible
 license: MIT
 ---
 
-# Accessibility First — build it in, not on
+# Accessibility First
+
+For design choices that trade off visual style and usability, follow
+`skills/design-intelligence/SKILL.md` authority order: user direction
+matters, but do not silently remove keyboard access, contrast, zoom,
+semantics, or reduced-motion support. Record measured evidence rather
+than claiming accessibility from appearance. — build it in, not on
 
 Accessibility is not a checklist at the end. It is the floor the design
 stands on. A page that only works with a mouse is not finished.

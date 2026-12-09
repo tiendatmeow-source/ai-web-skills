@@ -6,6 +6,11 @@ license: MIT
 
 # Design Review — evidence, not vibes
 
+Use `skills/design-intelligence/SKILL.md` and
+`docs/DESIGN-REVIEW-RUBRIC.md` alongside this page. Diagnose actual
+product/UI issues; don't confuse a personal aesthetic preference with
+a functional defect. Preserve working behavior during redesign.
+
 "I think it looks good" is not a review. A review is a screenshot you
 looked at, a checker you ran, and a fix list you worked through.
 

@@ -3,6 +3,9 @@
 The token system used by the example page (`examples/trang-gioi-thieu.html`).
 Copy it as a starting point, then replace values from your own brief.
 Never ship these values by default — they are one brief's choices.
+The governing flow is `skills/design-intelligence/SKILL.md` plus
+`docs/DESIGN-BRIEF-TEMPLATE.md`: derive tokens from product, platform,
+brand and evidence, not from this example's palette.
 
 ## Palette (named hex, each with a job)
 
@@ -38,6 +41,23 @@ Scale: display `clamp(2.5rem, 6vw, 4.7rem)`, H2
 - Circles: `50%` — avatars, dots, icon buttons
 - Functional small radii (cursor, progress bar, message tails) are
   stated in the brief, not improvised per element.
+
+## Token architecture — keep semantic roles separate from raw values
+
+A mature system has three layers:
+
+1. **Primitive:** raw palette/space/type/radius/elevation values.
+2. **Semantic:** `canvas`, `surface`, `text-primary`, `text-muted`,
+   `action-primary`, `focus`, `status-danger` — meanings, not hues.
+3. **Component:** local exceptions only when a component genuinely
+   differs; document the reason.
+
+Light/dark themes should map semantic tokens to different primitive
+values. Measure foreground/background pairs after overlays and states;
+CSS variable names alone do not guarantee contrast. Keep spacing/type
+scales coherent, but permit optical alignment and platform-native
+control geometry where needed. Don't turn the token system into a ban
+on necessary exceptions; make exceptions explicit and testable.
 
 ## Glass tokens
 

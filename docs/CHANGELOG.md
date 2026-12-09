@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.3.0 — 2026-12-06
+
+Unified four upstream design philosophies into an original, evidence-led
+workflow. The intent is to combine distinctiveness, practical UI/UX
+checks, product-led taste and anti-slop diagnosis without copying full
+upstream skill files or importing incompatible blanket rules.
+
+- New `skills/design-intelligence/SKILL.md`: product truth and baseline,
+  classify observed issues, define a product-specific direction and
+  semantic tokens, optional truthful UI/UX search, structure by user
+  job, nine ordered craft passes, accessibility/performance floors,
+  browser visual gate, and mandatory evidence/report handoff.
+- Added `docs/DESIGN-BRIEF-TEMPLATE.md`, `DESIGN-REVIEW-RUBRIC.md`,
+  `ASSET-AND-COPY-TRUTH.md`, and `THIRD-PARTY-NOTICES.md`.
+- Updated `AGENTS.md`, master `SKILL.md`, workflow, README, checklist,
+  design-system guide, `frontend-design-pro`, design-review and
+  accessibility-first routing.
+- Clarified source/license scope; included Apache-2.0 and CC-BY-4.0
+  license texts, `LICENSE.txt`, and root `NOTICE` attribution.
+- No upstream datasets, scripts, image assets, hooks, or complete
+  skill files bundled. Absent search data is never represented as
+  searched. Product brief and user direction override stylistic
+  preferences; unslop does not mean gratuitous redesign.
+
 ## 1.2.0 — 2026-12-06
 
 Mandatory report + report verifier: every finished web now ships

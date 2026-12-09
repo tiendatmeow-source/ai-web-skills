@@ -1,0 +1,37 @@
+Third-Party Notices
+
+1. Anthropic frontend-design
+   The `skills/frontend-design-pro/SKILL.md` file is an adapted and modified
+   derivative of Anthropic's `frontend-design` skill. Modifications include
+   this repository's 16-field brief, additional design recipes, evidence-first
+   and zero-warning checks, responsive/accessibility floors, and mandatory
+   reporting. Source: https://github.com/anthropics/skills/tree/main/skills/frontend-design
+   License: Apache License 2.0, reproduced in LICENSE.txt and licenses/Apache-2.0.txt.
+
+2. Unslop
+   `skills/design-intelligence/SKILL.md` includes an original summary/adaptation
+   of the diagnostic and staged-polish approach described by Damir Sokolovsky's
+   Unslop. The file was substantially rewritten for this repository; no upstream
+   script, reference, asset, or complete passage is included.
+   Source: https://github.com/heydamir/unslop
+   Creator: Damir Sokolovsky (@heydamir), https://heydamir.design/unslop
+   License: CC BY 4.0; license text in licenses/CC-BY-4.0.txt.
+
+3. UI/UX Pro Max
+   `skills/design-intelligence/SKILL.md` summarizes the high-level ideas of
+   priority-ordered UX checks, targeted evidence search, and stack detection.
+   No database, search code, or substantial source text is included.
+   Source: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+   Copyright (c) 2024 Next Level Builder; MIT license at upstream repository.
+
+4. Taste-Skill
+   `skills/design-intelligence/SKILL.md` summarizes product-led art direction,
+   preservation of working behavior, restraint, and browser-based verification.
+   No upstream assets or reference library is included.
+   Source: https://github.com/leonxlnx/taste-skill
+   Copyright (c) 2026 Leonxlnx; MIT license at upstream repository.
+
+This project includes original work and separately identified third-party
+material. See `docs/THIRD-PARTY-NOTICES.md` for file-level scope. The root MIT
+license does not replace or supersede third-party license terms for any
+identified adapted component.

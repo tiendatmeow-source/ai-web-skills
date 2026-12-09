@@ -10,11 +10,12 @@ Copilot…) làm web đẹp, tự kiểm tra bằng ảnh chụp, và viết cop
 người thật. Mở `AGENTS.md` để AI đọc hướng dẫn, hoặc copy thư mục
 `skills/<tên>/` vào thư mục skills của công cụ bạn dùng.
 
-## Skills included / Các skill đi kèm (11 skill)
+## Skills included / Các skill đi kèm (12 skill)
 
 | Skill | What it does |
 |-------|--------------|
-| `frontend-design-pro` | Fable-grade upgrade of Anthropic's frontend-design: 16-field build brief, anti-default ban list, honest motion, liquid glass, mobile recomposition |
+| `design-intelligence` | New unified design-lead workflow: product truth, UX priority, evidence-based anti-slop audit, art direction, staged polish, visual gate |
+| `frontend-design-pro` | Fable-grade upgrade of Anthropic's frontend-design: 16-field build brief, anti-default list, honest motion, liquid glass, mobile recomposition |
 | `playwright-visual-check` | Screenshot at 1440 + 390, view, fix, re-screenshot — the AI vision loop |
 | `humanizer` | Remove AI writing patterns (adapted from [blader/humanizer](https://github.com/blader/humanizer), MIT) |
 | `human-copywriting` | Plain, human web copy: buttons, errors, empty states |
@@ -31,22 +32,35 @@ người thật. Mở `AGENTS.md` để AI đọc hướng dẫn, hoặc copy th
 | File | Purpose |
 |------|---------|
 | `AGENTS.md` | Instructions AI agents read first (Claude Code, Cursor…) |
-| `docs/AI-WORKFLOW.md` | Step-by-step: brief → copy → build → check → screenshot → ship |
+| `docs/AI-WORKFLOW.md` | Product truth → brief → structure/copy → build → browser review → report |
 | `docs/PLAYWRIGHT-GUIDE.md` | Full Playwright guide for AI: install, screenshots, MCP, CI |
 | `docs/CHECKLIST.md` | Master ship-ready checklist |
 | `docs/PROMPT-TEMPLATES.md` | Copy-paste prompts (EN + VI) |
 | `docs/DESIGN-SYSTEM.md` | Tokens: palette, type, radius, glass, easing |
 | `docs/TROUBLESHOOTING.md` | Playwright, glass, mobile, checker fixes |
+| `docs/DESIGN-BRIEF-TEMPLATE.md` | Product facts, audience, experience map, token decisions, responsive plan |
+| `docs/DESIGN-REVIEW-RUBRIC.md` | Evidence-led review across product fit, design, a11y, mobile, engineering |
+| `docs/ASSET-AND-COPY-TRUTH.md` | Content provenance, asset rights, truthful mockups and UI states |
+| `docs/THIRD-PARTY-NOTICES.md` | Sources, attribution, license notes and adaptation boundaries |
 | `docs/REPORT-TEMPLATE.md` + `docs/REPORT-GUIDE.md` | Mandatory report template and how to verify reports |
 | `examples/report-verifier.html` + `examples/report-verifier-check.mjs` | [Live web verifier](https://ai-web-report-verifier-eight.vercel.app/) · source + real-browser responsive/tamper smoke test |
 | `tools/generate-report.py` | Scaffold report with real checker output and page SHA-256 |
+| `tools/validate-skills.py` | Validate skill frontmatter, README count/routing, source notices and required license files |
 | `tools/verify-report.py` | CLI verifier: all 8 headings, exact checker counts, declared author, page hash |
 | `tools/test-report-verifier.py` + `tools/test-report-verifier-web.mjs` | CLI and browser smoke tests: correct report, tampered hash/count, missing section |
 
 ## Quick start / Bắt đầu nhanh
 
+1. Read `AGENTS.md` and load `design-intelligence` +
+   `frontend-design-pro` for visual web work.
+2. Fill `docs/DESIGN-BRIEF-TEMPLATE.md`; review assets/facts against
+   `docs/ASSET-AND-COPY-TRUTH.md`.
+3. Audit the actual screen, design from product truth, build in the
+   detected stack, then follow `docs/AI-WORKFLOW.md`.
+
 ```bash
-# 1. Use a skill (Claude Code)
+# 1. Use the skills (Claude Code) — install both for visual work
+cp -r skills/design-intelligence ~/.claude/skills/
 cp -r skills/frontend-design-pro ~/.claude/skills/
 
 # 2. Static check any page
@@ -81,9 +95,21 @@ back on the same cream + serif + slanted-word look and invent
 statistics. These skills encode the process so any agent — not just
 Fable 5.2 — produces distinctive, checked, human-sounding pages.
 
+## Sources and licensing
+
+`design-intelligence` is an original synthesis of useful public methods
+from Anthropic Frontend Design, UI/UX Pro Max, Taste-Skill, and Unslop.
+No upstream data catalog, scripts, hook, or visual assets are bundled.
+Attribution and scope are documented in `NOTICE` and
+`docs/THIRD-PARTY-NOTICES.md`; when upstream search tooling isn't
+installed, agents must not claim they searched its catalogs.
+
 ## License
 
-MIT. The `humanizer` skill is adapted from
+Original repository content: MIT, except separately identified third-party
+material. Apache-2.0 and CC-BY-4.0 notices are included in `LICENSE.txt`,
+`licenses/`, and `NOTICE`. See `docs/THIRD-PARTY-NOTICES.md` for exact
+scope. The `humanizer` skill is adapted from
 [blader/humanizer](https://github.com/blader/humanizer) (MIT).
 `frontend-design-pro` is an upgrade of Anthropic's `frontend-design`
 skill; see its header for terms.

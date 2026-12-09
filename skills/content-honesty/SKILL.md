@@ -4,7 +4,11 @@ description: Never invent facts, numbers, testimonials, or placeholders. Use whe
 license: MIT
 ---
 
-# Content Honesty — never invent
+# Content Honesty
+
+Keep the fact and asset ledger from `docs/ASSET-AND-COPY-TRUTH.md`.
+A visually convincing mock, generated image, or sample value is not
+proof that a claim or feature is real. — never invent
 
 The most damaging AI design habit is invented content: made-up
 statistics, fake testimonials, placeholder labels, lorem ipsum shipped
